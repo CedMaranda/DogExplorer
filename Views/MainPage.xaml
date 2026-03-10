@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DogExplorer.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Dog Explorer"
+    BackgroundColor="#F6F7FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Dog Explorer"
+                FontSize="30"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#1F2937" />
+
+            <Label
+                Text="Découvrez des races de chiens et leurs images"
+                FontSize="14"
+                HorizontalOptions="Center"
+                TextColor="#6B7280" />
+
+            <Frame
+                Padding="14"
+                CornerRadius="18"
+                BackgroundColor="White"
+                HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Image aléatoire"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#111827" />
+
+                    <Image
+                        Source="{Binding RandomImageUrl}"
+                        HeightRequest="230"
+                        Aspect="AspectFill" />
+
+                    <Button
+                        Text="Nouvelle image aléatoire"
+                        Command="{Binding RefreshRandomImageCommand}"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="12" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame
+                Padding="14"
+                CornerRadius="18"
+                BackgroundColor="White"
+                HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Rechercher une race"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#111827" />
+
+                    <SearchBar
+                        Placeholder="Ex. husky, bulldog, terrier..."
+                        Text="{Binding SearchText}" />
+
+                    <CollectionView
+                        ItemsSource="{Binding Breeds}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedBreed}"
+                        HeightRequest="240">
+
+                        <CollectionView.EmptyView>
+                            <Label
+                                Text="Aucune race trouvée."
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                TextColor="#6B7280" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Margin="0,4"
+                                    Padding="12"
+                                    CornerRadius="12"
+                                    BackgroundColor="#EEF2FF">
+
+                                    <Label
+                                        Text="{Binding DisplayName}"
+                                        FontSize="16"
+                                        TextColor="#1F2937" />
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame
+                Padding="14"
+                CornerRadius="18"
+                BackgroundColor="White"
+                HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Galerie"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#111827" />
+
+                    <Label
+                        Text="{Binding SelectedBreedName}"
+                        FontSize="14"
+                        TextColor="#6B7280" />
+
+                    <Button
+                        Text="Charger 6 nouvelles images"
+                        Command="{Binding RefreshGalleryCommand}"
+                        BackgroundColor="#10B981"
+                        TextColor="White"
+                        CornerRadius="12" />
+
+                    <CollectionView
+                        ItemsSource="{Binding BreedImages}"
+                        HeightRequest="460">
+
+                        <CollectionView.EmptyView>
+                            <Label
+                                Text="Sélectionnez une race pour afficher des images."
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                TextColor="#6B7280" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" Span="2" />
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Margin="4"
+                                    Padding="0"
+                                    CornerRadius="12"
+                                    BackgroundColor="#E5E7EB">
+
+                                    <Image
+                                        Source="{Binding .}"
+                                        HeightRequest="150"
+                                        Aspect="AspectFill" />
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="#2563EB"
+                HeightRequest="40" />
+
+            <Label
+                Text="{Binding StatusMessage}"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                FontSize="14"
+                TextColor="#4B5563" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
